@@ -1,0 +1,15 @@
+package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record GameFinishedEvent(
+        UUID eventId,
+        LocalDateTime timestamp,
+        UUID catalogGameId,
+        UUID gameInstanceId,
+        UUID winnerId,
+        String gameEndResult
+){
+
+}
