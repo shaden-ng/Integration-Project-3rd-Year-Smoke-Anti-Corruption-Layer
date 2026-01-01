@@ -1,12 +1,9 @@
-package be.kdg.anticorruptionlayer.rabbitMQ.config;
+ package be.kdg.anticorruptionlayer.rabbitMQ.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.listener.ConditionalRejectingErrorHandler;
-import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.ErrorHandler;
@@ -15,26 +12,27 @@ import org.springframework.util.ErrorHandler;
 public class RabbitMQConfig {
     @Bean
     SimpleRabbitListenerContainerFactory simpleRabbitListenerContainerFactory(
-            ConnectionFactory connectionFactory) {
-
+            ConnectionFactory connectionFactory
+    ) {
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
-
         factory.setConnectionFactory(connectionFactory);
-        factory.setMessageConverter(jackson2JsonMessageConverter());
-
-        factory.setErrorHandler(rabbitErrorHandler());
-
+        factory.setMessageConverter(jacksonJsonMessageConverter());
         return factory;
     }
 
     @Bean
-    Jackson2JsonMessageConverter jackson2JsonMessageConverter() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.registerModule(new JavaTimeModule());
-        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-
-        return new Jackson2JsonMessageConverter(objectMapper);
+    JacksonJsonMessageConverter jacksonJsonMessageConverter() {
+        return new JacksonJsonMessageConverter();
     }
+
+//    @Bean
+//    JacksonJsonMessageConverter jacksonJsonMessageConverter() {
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        objectMapper.registerModule(new JavaTimeModule());
+//        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+//
+//        return new JacksonJsonMessageConverter(String.valueOf(objectMapper));
+//    }
 
     @Bean
     public ErrorHandler rabbitErrorHandler() {
