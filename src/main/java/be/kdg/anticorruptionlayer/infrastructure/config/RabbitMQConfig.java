@@ -1,4 +1,4 @@
- package be.kdg.anticorruptionlayer.rabbitMQ.config;
+package be.kdg.anticorruptionlayer.infrastructure.config;
 
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
@@ -24,15 +24,6 @@ public class RabbitMQConfig {
     JacksonJsonMessageConverter jacksonJsonMessageConverter() {
         return new JacksonJsonMessageConverter();
     }
-
-//    @Bean
-//    JacksonJsonMessageConverter jacksonJsonMessageConverter() {
-//        ObjectMapper objectMapper = new ObjectMapper();
-//        objectMapper.registerModule(new JavaTimeModule());
-//        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-//
-//        return new JacksonJsonMessageConverter(String.valueOf(objectMapper));
-//    }
 
     @Bean
     public ErrorHandler rabbitErrorHandler() {
