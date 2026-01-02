@@ -8,11 +8,12 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMQTopology {
 
     public static final String CHESS_EXCHANGE = "gameExchange";
-
     public static final String PLATFORM_EXCHANGE = "game-platform-exchange";
 
     public static final String ACL_REGISTER_QUEUE = "acl-register-game-queue";
-
+    public static final String CHESS_GAME_CREATED_QUEUE = "acl-chess-game-created-queue";
+    public static final String CHESS_GAME_ENDED_QUEUE = "acl-chess-game-ended-queue";
+    public static final String CHESS_MOVE_MADE_QUEUE = "acl-chess-move-made-queue";
 
     @Bean
     public TopicExchange chessExchange() {
@@ -24,7 +25,9 @@ public class RabbitMQTopology {
         return new TopicExchange(PLATFORM_EXCHANGE);
     }
 
-    //Sending to Platform
+    //Receiving from Chess Game
+
+    // Game Registration
     @Bean
     Queue aclRegisterGameQueue() {
         return QueueBuilder.durable(ACL_REGISTER_QUEUE).build();
@@ -37,4 +40,44 @@ public class RabbitMQTopology {
                 .with("game.registered");
     }
 
+    @Bean
+    Queue chessGameCreatedQueue() {
+        return QueueBuilder.durable(CHESS_GAME_CREATED_QUEUE).build();
+    }
+
+    @Bean
+    Binding chessGameCreatedBinding(Queue chessGameCreatedQueue, TopicExchange chessExchange) {
+        return BindingBuilder.bind(chessGameCreatedQueue)
+                .to(chessExchange)
+                .with("game.created");
+    }
+
+    @Bean
+    Queue chessGameEndedQueue() {
+        return QueueBuilder.durable(CHESS_GAME_ENDED_QUEUE).build();
+    }
+
+    @Bean
+    Binding chessGameEndedBinding(Queue chessGameEndedQueue, TopicExchange chessExchange) {
+        return BindingBuilder.bind(chessGameEndedQueue)
+                .to(chessExchange)
+                .with("game.ended");
+    }
+
+    // Move Made
+    @Bean
+    Queue chessMoveMadeQueue() {
+        return QueueBuilder.durable(CHESS_MOVE_MADE_QUEUE).build();
+    }
+
+    @Bean
+    Binding chessMoveMadeBinding(Queue chessMoveMadeQueue, TopicExchange chessExchange) {
+        return BindingBuilder.bind(chessMoveMadeQueue)
+                .to(chessExchange)
+                .with("move.made");
+    }
+
+    // ===== SENDING TO PLATFORM =====
+    // ACL publishes to platform exchange with routing key game.register.acl
+    // Platform is responsible for declaring its own queues on this exchange
 }

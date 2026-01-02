@@ -2,7 +2,11 @@ package be.kdg.anticorruptionlayer.infrastructure.messaging;
 
 import be.kdg.anticorruptionlayer.application.GameTranslationService;
 import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameCreatedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameEndedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterGameOutputDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,4 +38,25 @@ public class GameEventListener {
 
         logger.info("Published game registration to platform: {}", chessEvent.registrationId());
     }
+
+    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE)
+    public void handleChessGameCreated(ChessGameCreatedEvent chessEvent) {
+        logger.info("Received chess game created event for game: {}", chessEvent.gameId());
+
+        GameStartedEvent platformEvent = translationService.translateChessGameCreated(chessEvent);
+        platformPublisher.publishGameStarted(platformEvent);
+
+        logger.info("Published game started event to platform for game: {}", chessEvent.gameId());
+    }
+
+    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_ENDED_QUEUE)
+    public void handleChessGameEnded(ChessGameEndedEvent chessEvent) {
+        logger.info("Received chess game ended event for game: {}", chessEvent.gameId());
+
+        GameFinishedEvent platformEvent = translationService.translateChessGameEnded(chessEvent);
+        platformPublisher.publishGameFinished(platformEvent);
+
+        logger.info("Published game finished event to platform for game: {}", chessEvent.gameId());
+    }
+
 }
