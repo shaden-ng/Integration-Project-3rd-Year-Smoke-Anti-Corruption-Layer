@@ -25,7 +25,7 @@ public class PlatformEventPublisher {
 
         rabbitTemplate.convertAndSend(
                 RabbitMQTopology.PLATFORM_EXCHANGE,
-                "game.register.acl",
+                "game.register",
                 game
         );
     }

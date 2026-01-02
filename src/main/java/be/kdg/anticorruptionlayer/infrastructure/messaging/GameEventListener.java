@@ -5,8 +5,10 @@ import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameCreatedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameEndedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMoveMadeEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterGameOutputDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,4 +61,13 @@ public class GameEventListener {
         logger.info("Published game finished event to platform for game: {}", chessEvent.gameId());
     }
 
+    @RabbitListener(queues = RabbitMQTopology.CHESS_MOVE_MADE_QUEUE)
+    public void handleChessMoveMade(ChessMoveMadeEvent chessEvent) {
+        logger.info("Received chess move made event: game {}, move {}", chessEvent.gameId(), chessEvent.moveNumber());
+
+        MoveMadeEvent platformEvent = translationService.translateChessMoveMade(chessEvent);
+        platformPublisher.publishMoveMade(platformEvent);
+
+        logger.debug("Published move made event to platform: game {}, move {}", chessEvent.gameId(), chessEvent.moveNumber());
+    }
 }

@@ -77,7 +77,4 @@ public class RabbitMQTopology {
                 .with("move.made");
     }
 
-    // ===== SENDING TO PLATFORM =====
-    // ACL publishes to platform exchange with routing key game.register.acl
-    // Platform is responsible for declaring its own queues on this exchange
 }
