@@ -15,7 +15,7 @@ services:
   app_chessgame_back:
     image: registry.gitlab.com/kdg-ti/integratieproject-j3/demo-content/chessgame/back:latest
     ports:
-      - '8085:8085'
+      - '8080:8080'
     networks:
       - kdg-backend
     depends_on:
@@ -40,7 +40,7 @@ services:
       POSTGRES_DB: 'postgres'
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - '5544:5436'
+      - '5443:5432'
     networks:
       - kdg-backend
     volumes:
@@ -53,8 +53,8 @@ services:
       RABBITMQ_DEFAULT_USER: 'user'
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
-      - "5677:5677" #AMQP
-      - "15677:15677" #MGMT
+      - "5672:5672" #AMQP
+      - "15672:15672" #MGMT
     networks:
       - kdg-backend
     volumes:
