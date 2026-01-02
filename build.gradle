@@ -7,7 +7,7 @@ plugins {
 
 group = 'be.kdg'
 version = '0.0.1-SNAPSHOT'
-description = 'anti-corruption-layer'
+description = 'anti-corruption-layer-service'
 
 java {
     toolchain {
