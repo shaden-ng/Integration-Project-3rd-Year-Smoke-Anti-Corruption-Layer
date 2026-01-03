@@ -1,6 +1,9 @@
 package be.kdg.anticorruptionlayer.infrastructure.config;
 
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.rabbit.core.RabbitAdmin;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,6 +18,13 @@ public class RabbitMQTopology {
     public static final String CHESS_GAME_ENDED_QUEUE = "acl-chess-game-ended-queue";
     public static final String CHESS_MOVE_MADE_QUEUE = "acl-chess-move-made-queue";
 
+    // RabbitAdmin for declaring queues on Chess RabbitMQ
+    @Bean
+    public RabbitAdmin chessRabbitAdmin(@Qualifier("chessConnectionFactory") ConnectionFactory chessConnectionFactory) {
+        return new RabbitAdmin(chessConnectionFactory);
+    }
+
+    // Exchanges
     @Bean
     public TopicExchange chessExchange() {
         return new TopicExchange(CHESS_EXCHANGE);

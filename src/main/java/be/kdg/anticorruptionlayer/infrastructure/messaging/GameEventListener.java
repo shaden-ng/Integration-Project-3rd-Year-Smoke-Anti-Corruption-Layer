@@ -7,9 +7,9 @@ import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGam
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMoveMadeEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterGameOutputDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -31,17 +31,17 @@ public class GameEventListener {
         this.platformPublisher = platformPublisher;
     }
 
-    @RabbitListener(queues = RabbitMQTopology.ACL_REGISTER_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.ACL_REGISTER_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessGameRegistration(ChessGameRegisteredEvent chessEvent) {
         logger.info("Received chess game registration event: {}", chessEvent.registrationId());
 
-        RegisterGameOutputDto platformEvent = translationService.translateChessGameRegistration(chessEvent);
+        GameRegisteredEvent platformEvent = translationService.translateChessGameRegistration(chessEvent);
         platformPublisher.publishGameRegistration(platformEvent);
 
-        logger.info("Published game registration to platform: {}", chessEvent.registrationId());
-    }
+    logger.info("Published game registration to platform: {}", platformEvent.catalogGameId());
+}
 
-    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessGameCreated(ChessGameCreatedEvent chessEvent) {
         logger.info("Received chess game created event for game: {}", chessEvent.gameId());
 
@@ -51,7 +51,7 @@ public class GameEventListener {
         logger.info("Published game started event to platform for game: {}", chessEvent.gameId());
     }
 
-    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_ENDED_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_ENDED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessGameEnded(ChessGameEndedEvent chessEvent) {
         logger.info("Received chess game ended event for game: {}", chessEvent.gameId());
 
@@ -61,7 +61,7 @@ public class GameEventListener {
         logger.info("Published game finished event to platform for game: {}", chessEvent.gameId());
     }
 
-    @RabbitListener(queues = RabbitMQTopology.CHESS_MOVE_MADE_QUEUE)
+    @RabbitListener(queues = RabbitMQTopology.CHESS_MOVE_MADE_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessMoveMade(ChessMoveMadeEvent chessEvent) {
         logger.info("Received chess move made event: game {}, move {}", chessEvent.gameId(), chessEvent.moveNumber());
 

@@ -2,37 +2,38 @@ package be.kdg.anticorruptionlayer.infrastructure.messaging;
 
 import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterGameOutputDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
 public class PlatformEventPublisher {
 
     private static final Logger logger = LoggerFactory.getLogger(PlatformEventPublisher.class);
-    private final RabbitTemplate rabbitTemplate;
+    private final RabbitTemplate platformRabbitTemplate;
 
-    public PlatformEventPublisher(RabbitTemplate rabbitTemplate) {
-        this.rabbitTemplate = rabbitTemplate;
+    public PlatformEventPublisher(@Qualifier("platformRabbitTemplate") RabbitTemplate platformRabbitTemplate) {
+        this.platformRabbitTemplate = platformRabbitTemplate;
     }
 
-    public void publishGameRegistration(RegisterGameOutputDto game) {
-        logger.info("Publishing game registration to platform: {}", game.id());
+    public void publishGameRegistration(GameRegisteredEvent event) {
 
-        rabbitTemplate.convertAndSend(
-                RabbitMQTopology.PLATFORM_EXCHANGE,
-                "game.register",
-                game
-        );
-    }
+    platformRabbitTemplate.convertAndSend(
+            RabbitMQTopology.PLATFORM_EXCHANGE,
+            "game.registered",
+            event
+    );
+    logger.info("Successfully published game registration");
+}
 
     public void publishGameStarted(GameStartedEvent event) {
         logger.debug("Publishing game started event: {}", event);
-        rabbitTemplate.convertAndSend(
+        platformRabbitTemplate.convertAndSend(
                 RabbitMQTopology.PLATFORM_EXCHANGE,
                 "game.started",
                 event
@@ -41,7 +42,7 @@ public class PlatformEventPublisher {
 
     public void publishGameFinished(GameFinishedEvent event) {
         logger.debug("Publishing game finished event: {}", event);
-        rabbitTemplate.convertAndSend(
+        platformRabbitTemplate.convertAndSend(
                 RabbitMQTopology.PLATFORM_EXCHANGE,
                 "game.finished",
                 event
@@ -50,7 +51,7 @@ public class PlatformEventPublisher {
 
     public void publishMoveMade(MoveMadeEvent event) {
         logger.debug("Publishing move made event: game {}, move {}", event.gameSessionId(), event.moveNumber());
-        rabbitTemplate.convertAndSend(
+        platformRabbitTemplate.convertAndSend(
                 RabbitMQTopology.PLATFORM_EXCHANGE,
                 "move.made",
                 event

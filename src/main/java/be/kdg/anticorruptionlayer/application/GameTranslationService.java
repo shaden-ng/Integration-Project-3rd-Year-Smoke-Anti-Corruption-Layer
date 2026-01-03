@@ -7,8 +7,7 @@ import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMov
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterAchievementOutputDto;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.RegisterGameOutputDto;
+import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,39 +28,29 @@ public class GameTranslationService {
     @Value("${chess.catalog.game.id:8496c496-a884-48ed-9bb3-7c3aa50fb8ca}")
     private UUID chessCatalogGameId;
 
-    public RegisterGameOutputDto translateChessGameRegistration(ChessGameRegisteredEvent chessEvent) {
+    public GameRegisteredEvent translateChessGameRegistration(ChessGameRegisteredEvent chessEvent) {
         logger.info("Translating chess game registration: {}", chessEvent.registrationId());
 
-        List<RegisterAchievementOutputDto> achievements = translateAchievements(chessEvent.availableAchievements());
+        LocalDateTime timestamp = parseChessTimestamp(chessEvent.timestamp());
 
-        return new RegisterGameOutputDto(
+        return new GameRegisteredEvent(
+                UUID.randomUUID(),
+                timestamp,
                 chessEvent.registrationId(),
                 "Chess Game",
                 "A classic chess game implementation",
                 BigDecimal.ZERO,
                 chessEvent.frontendUrl() != null ? chessEvent.frontendUrl() : "",
-                "Standard chess rules apply",
-                achievements,
-                List.of("Strategy", "Board Game", "Turn-based"),
+                2,
+                2,
                 chessEvent.pictureUrl(),
-                chessEvent.timestamp()
+                chessEvent.pictureUrl(),
+                new String[]{chessEvent.pictureUrl()},
+                new String[]{"Browser", "Internet Connection"},
+                new String[]{"Turn-based", "Strategy", "Board Game"},
+                "External Chess Game",
+                timestamp
         );
-    }
-
-    private List<RegisterAchievementOutputDto> translateAchievements(
-            List<ChessGameRegisteredEvent.ChessAchievementDefinition> chessAchievements) {
-
-        if (chessAchievements == null || chessAchievements.isEmpty()) {
-            return List.of();
-        }
-
-        return chessAchievements.stream()
-                .map(achievement -> new RegisterAchievementOutputDto(
-                        achievement.code(),
-                        achievement.name(),
-                        achievement.description()
-                ))
-                .toList();
     }
 
     public GameStartedEvent translateChessGameCreated(ChessGameCreatedEvent chess) {
@@ -96,7 +85,7 @@ public class GameTranslationService {
         );
     }
 
-    //TODO I still need to see how you enter your info when playing chess; Expected format: "uuid:playerName" (e.g., "1a756c7e-a404-4b59-a07b-c291d9c58c3f:Admin")
+    //TODO I still need to see how they safe your user info when playing chess; Like this?: "uuid:playerName" (e.g., "1a756c7e-a404-4b59-a07b-c291d9c58c3f:Admin")
     private List<UUID> extractPlayerIds(String whitePlayer, String blackPlayer) {
         List<UUID> playerIds = new ArrayList<>();
 
@@ -159,7 +148,6 @@ public class GameTranslationService {
     public MoveMadeEvent translateChessMoveMade(ChessMoveMadeEvent chess) {
         logger.info("Translating Chess move made: game {}, move {}", chess.gameId(), chess.moveNumber());
 
-        // Determine which player made the move
         UUID playerId = null;
         if ("WHITE".equals(chess.player())) {
             playerId = extractPlayerId(chess.whitePlayer());
