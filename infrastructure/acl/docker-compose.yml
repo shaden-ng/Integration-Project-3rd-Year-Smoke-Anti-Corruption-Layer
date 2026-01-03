@@ -1,0 +1,33 @@
+name: anti-corruption-layer
+
+services:
+  acl_service:
+    build:
+      context: ../..
+      dockerfile: infrastructure/acl/Dockerfile
+    container_name: acl-chess-service
+    restart: unless-stopped
+    environment:
+      # Chess game RabbitMQ
+      CHESS_RABBITMQ_HOST: host.docker.internal
+      CHESS_RABBITMQ_PORT: 5672
+      CHESS_RABBITMQ_USERNAME: user
+      CHESS_RABBITMQ_PASSWORD: password
+      
+      # Platform RabbitMQ
+      PLATFORM_RABBITMQ_HOST: host.docker.internal
+      PLATFORM_RABBITMQ_PORT: 5675
+      PLATFORM_RABBITMQ_USERNAME: user
+      PLATFORM_RABBITMQ_PASSWORD: password
+      
+      # Keycloak
+      KEYCLOAK_URL: http://host.docker.internal:8180
+      KEYCLOAK_REALM: gameplatform
+      KEYCLOAK_CLIENT_ID: acl-service
+      KEYCLOAK_CLIENT_SECRET: ${ACL_CLIENT_SECRET}
+      
+      # Logging
+      LOGGING_LEVEL_ROOT: INFO
+      LOGGING_LEVEL_ACL: DEBUG
+    ports:
+      - "8081:8081"
