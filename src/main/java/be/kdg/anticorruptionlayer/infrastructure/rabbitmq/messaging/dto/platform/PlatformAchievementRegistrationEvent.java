@@ -9,7 +9,6 @@ public record PlatformAchievementRegistrationEvent(
         LocalDateTime timestamp,
         UUID gameId,
         String gameName,
-        List<PlatformAchievementDto> achievements
-
+        List<AchievementDto> achievements
 ) {
 }

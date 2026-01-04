@@ -3,6 +3,7 @@ package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 import be.kdg.anticorruptionlayer.application.GameTranslationService;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementDto;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
@@ -76,9 +77,8 @@ public class GameEventListener {
     public void handleChessMoveMade(AchievementAcquiredEvent achievementEvent) {
         logger.info("Received chess achievement! game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
 
-
         //todo acquire achievement translation & send to platform
-        // PlatformAchievementDto platformEvent = translationService.translateAchievementAcquiredEvent(achievementEvent);
+        AchievementDto platformEvent = translationService.translateAchievementAcquiredEvent(achievementEvent);
         //platformPublisher.publishAchievement(platformEvent);
         // logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
     }

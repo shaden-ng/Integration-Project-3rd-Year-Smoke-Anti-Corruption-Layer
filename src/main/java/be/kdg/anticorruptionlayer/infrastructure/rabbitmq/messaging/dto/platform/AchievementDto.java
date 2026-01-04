@@ -1,6 +1,6 @@
 package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform;
 
-public record PlatformAchievementDto (
+public record AchievementDto(
         String name,
         String description,
         String iconUrl,
