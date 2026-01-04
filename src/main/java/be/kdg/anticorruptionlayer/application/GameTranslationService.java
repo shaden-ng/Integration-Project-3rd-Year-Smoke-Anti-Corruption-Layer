@@ -195,7 +195,7 @@ public class GameTranslationService {
         return null;
     }*/
 
-    public PlatformAchievementRegistrationEvent translateAchievementRegistrationEvent(ChessGameRegisteredEvent registerEvent){
+    public PlatformAchievementRegistrationEvent translateAchievementRegistrationEvent(ChessGameRegisteredEvent registerEvent) {
         logger.info("Translating chess game achievements registration: {}", registerEvent.registrationId());
         LocalDateTime timestamp = parseChessTimestamp(registerEvent.timestamp());
 
