@@ -1,7 +1,7 @@
 package be.kdg.anticorruptionlayer.application;
 
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredMessage;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementDto;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
@@ -218,14 +218,14 @@ public class GameTranslationService {
         );
     }
 
-    public AchievementDto translateAchievementAcquiredEvent(AchievementAcquiredEvent achievementEvent) {
-        return new AchievementAcquiredDto(
+    public AchievementAcquiredMessage translateAchievementAcquiredEvent(AchievementAcquiredEvent achievementEvent) {
+        LocalDateTime timestamp = parseChessTimestamp(achievementEvent.timestamp());
+
+        return new AchievementAcquiredMessage(
                 achievementEvent.playerId(),
-                //achievementId , but how would chess service and ACL know the achievement id that is saved in platform??
-                //when an acheivement is saved / registered to platfom after game registratoin, a random uuid is generated for each achievement.
-                //here when a player acquires an achievement in chess, the acl needs to record that
-                //played id, achievement id, unlocktime
-                // but how would acl know the random generated id's for achievements here???
-        )
+                chessCatalogGameId,
+                achievementEvent.achievementDescription(),
+                timestamp
+        );
     }
 }

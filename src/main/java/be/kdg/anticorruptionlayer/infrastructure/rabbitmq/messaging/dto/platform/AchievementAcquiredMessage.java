@@ -3,9 +3,10 @@ package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platfor
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public record AchievementAcquiredDto(
+public record AchievementAcquiredMessage(
         UUID playerId,
-        UUID achievementId,
+        UUID gameId,
+        String achievementDescription,
         LocalDateTime unlockedAt
 ) {
 }

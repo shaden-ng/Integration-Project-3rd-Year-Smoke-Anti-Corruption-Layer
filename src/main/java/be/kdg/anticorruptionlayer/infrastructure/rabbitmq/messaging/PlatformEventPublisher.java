@@ -1,6 +1,7 @@
 package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredMessage;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
@@ -63,6 +64,13 @@ public class PlatformEventPublisher {
         logger.debug("Publishing register achievement event: {}", event);
         platformRabbitTemplate.convertAndSend(RabbitMQTopology.PLATFORM_EXCHANGE,
                 "achievement.registration",
+                event);
+    }
+
+    public void publishAchievementAcquired(AchievementAcquiredMessage event) {
+        logger.debug("Publishing acquired achievement event: {}", event);
+        platformRabbitTemplate.convertAndSend(RabbitMQTopology.PLATFORM_EXCHANGE,
+                "achievement.acquired",
                 event);
     }
 }
