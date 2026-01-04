@@ -1,10 +1,11 @@
 package be.kdg.anticorruptionlayer.application;
 
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -184,8 +185,9 @@ public class GameTranslationService {
         }
     }
 
-    public MoveMadeEvent translateAchievementEvent(AchievementAcquiredEvent achievementEvent) {
-        //TODO
+    public PlatformAchievementDto translateAchievementEvent(AchievementAcquiredEvent achievementEvent) {
+   //     return new PlatformAchievementDto(
+     //   )
         return null;
     }
 }

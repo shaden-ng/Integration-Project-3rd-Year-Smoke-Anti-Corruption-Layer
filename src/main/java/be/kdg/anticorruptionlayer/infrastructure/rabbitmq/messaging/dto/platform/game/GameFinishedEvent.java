@@ -1,15 +1,15 @@
-package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
-public record GameStartedEvent(
+public record GameFinishedEvent(
         UUID eventId,
         LocalDateTime timestamp,
         UUID catalogGameId,
         UUID gameInstanceId,
-        List<UUID> playerIds
+        UUID winnerId,
+        String gameEndResult
 ){
 
 }

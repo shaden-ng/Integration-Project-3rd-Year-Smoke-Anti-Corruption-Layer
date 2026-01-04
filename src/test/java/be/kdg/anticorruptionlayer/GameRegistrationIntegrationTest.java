@@ -3,7 +3,7 @@ package be.kdg.anticorruptionlayer;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.GameEventListener;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.PlatformEventPublisher;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;

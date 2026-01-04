@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -21,7 +21,5 @@ public record GameRegisteredEvent(
     String[] features,
     String developer,
     LocalDateTime releaseDate
-
 ) {
-
 }
