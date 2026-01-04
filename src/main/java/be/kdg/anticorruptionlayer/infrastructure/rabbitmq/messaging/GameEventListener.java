@@ -3,7 +3,6 @@ package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 import be.kdg.anticorruptionlayer.application.GameTranslationService;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementDto;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
@@ -35,13 +34,12 @@ public class GameEventListener {
         logger.info("Received chess game registration event: {}", chessEvent.registrationId());
 
         GameRegisteredEvent platformEvent = translationService.translateChessGameRegistration(chessEvent);
-        //Todo register achievements to platform
         PlatformAchievementRegistrationEvent achievementEvent = translationService.translateAchievementRegistrationEvent(chessEvent);
 
         platformPublisher.publishGameRegistration(platformEvent);
-        platformPublisher.publishAchievement(chessEvent.availableAchievements());
+        platformPublisher.publishAchievementRegistration(achievementEvent);
 
-        logger.info("Published game registration to platform: {}", platformEvent.catalogGameId());
+        logger.info("Published game a achievement registration to platform: {}", platformEvent.catalogGameId());
     }
 
     @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
