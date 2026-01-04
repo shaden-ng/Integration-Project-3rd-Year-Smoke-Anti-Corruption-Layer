@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class PlatformRabbitMQConfig {
 
-    // Platform RabbitMQ connection (for SENDING events to platform)
     @Bean(name = "platformConnectionFactory")
     public ConnectionFactory platformConnectionFactory(
             @org.springframework.beans.factory.annotation.Value("${platform.rabbitmq.host:localhost}") String host,

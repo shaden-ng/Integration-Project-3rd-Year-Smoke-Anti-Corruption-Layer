@@ -12,7 +12,6 @@ import org.springframework.context.annotation.Primary;
 @Configuration
 public class ChessRabbitMQConfig {
 
-    // Chess RabbitMQ connection (for RECEIVING events from chess game)
     @Primary
     @Bean(name = "chessConnectionFactory")
     public ConnectionFactory chessConnectionFactory(
