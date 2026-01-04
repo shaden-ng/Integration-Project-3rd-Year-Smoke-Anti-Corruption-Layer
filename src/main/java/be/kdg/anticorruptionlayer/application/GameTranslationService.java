@@ -218,6 +218,7 @@ public class GameTranslationService {
                 "Chess Game",
                 dtos
         );
+
     }
 
     public AchievementAcquiredMessage translateAchievementAcquiredEvent(AchievementAcquiredEvent achievementEvent) {
