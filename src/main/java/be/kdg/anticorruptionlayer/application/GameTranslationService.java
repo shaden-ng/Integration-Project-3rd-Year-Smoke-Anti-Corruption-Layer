@@ -1,9 +1,6 @@
 package be.kdg.anticorruptionlayer.application;
 
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameCreatedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameEndedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessMoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
@@ -185,5 +182,10 @@ public class GameTranslationService {
             logger.error("Failed to parse timestamp: {}, using current time", timestamp, e);
             return LocalDateTime.now();
         }
+    }
+
+    public MoveMadeEvent translateAchievementEvent(AchievementAcquiredEvent achievementEvent) {
+        //TODO
+        return null;
     }
 }

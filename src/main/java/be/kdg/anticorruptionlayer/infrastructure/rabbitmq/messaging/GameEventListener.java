@@ -2,10 +2,7 @@ package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
 import be.kdg.anticorruptionlayer.application.GameTranslationService;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameCreatedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameEndedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessMoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameStartedEvent;
@@ -69,5 +66,15 @@ public class GameEventListener {
         platformPublisher.publishMoveMade(platformEvent);
 
         logger.debug("Published move made event to platform: game {}, move {}", chessEvent.gameId(), chessEvent.moveNumber());
+    }
+
+    @RabbitListener(queues = RabbitMQTopology.CHESS_ACHIEVEMENT_ACQUIRED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
+    public void handleChessMoveMade(AchievementAcquiredEvent achievementEvent) {
+        logger.info("Received chess achievement! game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
+
+        //TODO
+        //MoveMadeEvent platformEvent = translationService.translateAchievementEvent(achievementEvent);
+        //platformPublisher.publishAchievement(platformEvent);
+        //logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
     }
 }
