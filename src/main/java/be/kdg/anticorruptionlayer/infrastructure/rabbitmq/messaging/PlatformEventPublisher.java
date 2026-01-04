@@ -1,10 +1,10 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
-import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;

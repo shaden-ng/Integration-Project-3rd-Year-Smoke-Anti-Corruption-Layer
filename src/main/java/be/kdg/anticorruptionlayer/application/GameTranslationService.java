@@ -1,13 +1,13 @@
 package be.kdg.anticorruptionlayer.application;
 
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameCreatedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameEndedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameCreatedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameEndedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessMoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.GameRegisteredEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -150,9 +150,9 @@ public class GameTranslationService {
 
         UUID playerId = null;
         if ("WHITE".equals(chess.player())) {
-            playerId = extractPlayerId(chess.whitePlayer());
+            playerId = extractPlayerId(chess.whitePlayerId());
         } else if ("BLACK".equals(chess.player())) {
-            playerId = extractPlayerId(chess.blackPlayer());
+            playerId = extractPlayerId(chess.blackPlayerId());
         }
 
         LocalDateTime timestamp = parseChessTimestamp(chess.timestamp());

@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external;
 
 import java.util.UUID;
 

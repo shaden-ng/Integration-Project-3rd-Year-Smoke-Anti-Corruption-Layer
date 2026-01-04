@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform;
 
 import jakarta.validation.constraints.NotBlank;
 

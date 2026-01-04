@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
