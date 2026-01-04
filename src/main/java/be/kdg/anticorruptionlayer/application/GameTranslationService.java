@@ -2,6 +2,7 @@ package be.kdg.anticorruptionlayer.application;
 
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
@@ -17,6 +18,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class GameTranslationService {
@@ -30,6 +32,7 @@ public class GameTranslationService {
         logger.info("Translating chess game registration: {}", chessEvent.registrationId());
 
         LocalDateTime timestamp = parseChessTimestamp(chessEvent.timestamp());
+
 
         return new GameRegisteredEvent(
                 UUID.randomUUID(),
@@ -185,9 +188,33 @@ public class GameTranslationService {
         }
     }
 
-    public PlatformAchievementDto translateAchievementEvent(AchievementAcquiredEvent achievementEvent) {
-   //     return new PlatformAchievementDto(
-     //   )
+  /*  public PlatformAchievementDto translateAchievementAcquiredEvent() {
+
+        return new PlatformAchievementDto(
+        )
         return null;
+    }*/
+
+    public PlatformAchievementRegistrationEvent translateAchievementRegistrationEvent(ChessGameRegisteredEvent registerEvent){
+        logger.info("Translating chess game achievements registration: {}", registerEvent.registrationId());
+        LocalDateTime timestamp = parseChessTimestamp(registerEvent.timestamp());
+
+        List<PlatformAchievementDto> dtos = registerEvent.availableAchievements().stream()
+                .map(dto -> new PlatformAchievementDto(
+                        dto.code(),
+                        dto.description(),
+                        "",
+                        30
+                ))
+                .toList();
+
+
+        return new PlatformAchievementRegistrationEvent(
+                UUID.randomUUID(),
+                timestamp,
+                registerEvent.registrationId(),
+                "Chess Game",
+                dtos
+        );
     }
 }

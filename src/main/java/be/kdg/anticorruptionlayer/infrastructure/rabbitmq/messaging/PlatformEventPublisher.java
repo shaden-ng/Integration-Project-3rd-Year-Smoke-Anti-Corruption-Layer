@@ -1,6 +1,8 @@
 package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessAchievementDefinition;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
@@ -10,6 +12,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 @Component
 public class PlatformEventPublisher {
@@ -58,6 +62,7 @@ public class PlatformEventPublisher {
         );
     }
 
-    public void publishAchievement(MoveMadeEvent platformEvent) {
+    public void publishAchievement(List<ChessAchievementDefinition> achievements) {
+      //  platformRabbitTemplate.convertAndSend();
     }
 }

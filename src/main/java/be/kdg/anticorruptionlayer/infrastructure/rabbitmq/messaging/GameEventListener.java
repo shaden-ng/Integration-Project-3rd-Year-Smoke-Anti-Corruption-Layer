@@ -4,6 +4,7 @@ import be.kdg.anticorruptionlayer.application.GameTranslationService;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
@@ -35,11 +36,13 @@ public class GameEventListener {
 
         GameRegisteredEvent platformEvent = translationService.translateChessGameRegistration(chessEvent);
         //Todo register achievements to platform
+        PlatformAchievementRegistrationEvent achievementEvent = translationService.translateAchievementRegistrationEvent(chessEvent);
 
         platformPublisher.publishGameRegistration(platformEvent);
+        platformPublisher.publishAchievement(chessEvent.availableAchievements());
 
-    logger.info("Published game registration to platform: {}", platformEvent.catalogGameId());
-}
+        logger.info("Published game registration to platform: {}", platformEvent.catalogGameId());
+    }
 
     @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessGameCreated(ChessGameCreatedEvent chessEvent) {
@@ -76,8 +79,9 @@ public class GameEventListener {
         logger.info("Received chess achievement! game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
 
 
-        PlatformAchievementDto platformEvent = translationService.translateAchievementEvent(achievementEvent);
+        //todo acquire achievement translation & send to platform
+        // PlatformAchievementDto platformEvent = translationService.translateAchievementAcquiredEvent(achievementEvent);
         //platformPublisher.publishAchievement(platformEvent);
-        logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
+        // logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
     }
 }
