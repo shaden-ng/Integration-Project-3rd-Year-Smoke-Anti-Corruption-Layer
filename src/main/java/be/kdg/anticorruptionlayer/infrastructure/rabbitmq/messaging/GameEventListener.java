@@ -1,15 +1,15 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
 import be.kdg.anticorruptionlayer.application.GameTranslationService;
-import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameCreatedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameEndedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredMessage;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -36,10 +36,13 @@ public class GameEventListener {
         logger.info("Received chess game registration event: {}", chessEvent.registrationId());
 
         GameRegisteredEvent platformEvent = translationService.translateChessGameRegistration(chessEvent);
-        platformPublisher.publishGameRegistration(platformEvent);
+        PlatformAchievementRegistrationEvent achievementEvent = translationService.translateAchievementRegistrationEvent(chessEvent);
 
-    logger.info("Published game registration to platform: {}", platformEvent.catalogGameId());
-}
+        platformPublisher.publishGameRegistration(platformEvent);
+        platformPublisher.publishAchievementRegistration(achievementEvent);
+
+        logger.info("Published game a achievement registration to platform: {}", platformEvent.catalogGameId());
+    }
 
     @RabbitListener(queues = RabbitMQTopology.CHESS_GAME_CREATED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
     public void handleChessGameCreated(ChessGameCreatedEvent chessEvent) {
@@ -69,5 +72,15 @@ public class GameEventListener {
         platformPublisher.publishMoveMade(platformEvent);
 
         logger.debug("Published move made event to platform: game {}, move {}", chessEvent.gameId(), chessEvent.moveNumber());
+    }
+
+    @RabbitListener(queues = RabbitMQTopology.CHESS_ACHIEVEMENT_ACQUIRED_QUEUE, containerFactory = "chessRabbitListenerContainerFactory")
+    public void handleChessMoveMade(AchievementAcquiredEvent achievementEvent) {
+        logger.info("Received chess achievement! game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
+
+        //todo acquire achievement translation & send to platform
+        AchievementAcquiredMessage platformEvent = translationService.translateAchievementAcquiredEvent(achievementEvent);
+        platformPublisher.publishAchievementAcquired(platformEvent);
+        logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
     }
 }

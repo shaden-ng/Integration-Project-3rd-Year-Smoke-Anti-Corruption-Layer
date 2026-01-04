@@ -1,13 +1,13 @@
 package be.kdg.anticorruptionlayer.application;
 
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameCreatedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameEndedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessMoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.*;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredMessage;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementDto;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,6 +32,7 @@ public class GameTranslationService {
         logger.info("Translating chess game registration: {}", chessEvent.registrationId());
 
         LocalDateTime timestamp = parseChessTimestamp(chessEvent.timestamp());
+
 
         return new GameRegisteredEvent(
                 UUID.randomUUID(),
@@ -150,9 +151,9 @@ public class GameTranslationService {
 
         UUID playerId = null;
         if ("WHITE".equals(chess.player())) {
-            playerId = extractPlayerId(chess.whitePlayer());
+            playerId = extractPlayerId(chess.whitePlayerId());
         } else if ("BLACK".equals(chess.player())) {
-            playerId = extractPlayerId(chess.blackPlayer());
+            playerId = extractPlayerId(chess.blackPlayerId());
         }
 
         LocalDateTime timestamp = parseChessTimestamp(chess.timestamp());
@@ -185,5 +186,46 @@ public class GameTranslationService {
             logger.error("Failed to parse timestamp: {}, using current time", timestamp, e);
             return LocalDateTime.now();
         }
+    }
+
+  /*  public PlatformAchievementDto translateAchievementAcquiredEvent() {
+
+        return new PlatformAchievementDto(
+        )
+        return null;
+    }*/
+
+    public PlatformAchievementRegistrationEvent translateAchievementRegistrationEvent(ChessGameRegisteredEvent registerEvent) {
+        logger.info("Translating chess game achievements registration: {}", registerEvent.registrationId());
+        LocalDateTime timestamp = parseChessTimestamp(registerEvent.timestamp());
+
+        List<AchievementDto> dtos = registerEvent.availableAchievements().stream()
+                .map(dto -> new AchievementDto(
+                        dto.code(),
+                        dto.description(),
+                        "",
+                        30
+                ))
+                .toList();
+
+
+        return new PlatformAchievementRegistrationEvent(
+                UUID.randomUUID(),
+                timestamp,
+                registerEvent.registrationId(),
+                "Chess Game",
+                dtos
+        );
+    }
+
+    public AchievementAcquiredMessage translateAchievementAcquiredEvent(AchievementAcquiredEvent achievementEvent) {
+        LocalDateTime timestamp = parseChessTimestamp(achievementEvent.timestamp());
+
+        return new AchievementAcquiredMessage(
+                achievementEvent.playerId(),
+                chessCatalogGameId,
+                achievementEvent.achievementDescription(),
+                timestamp
+        );
     }
 }

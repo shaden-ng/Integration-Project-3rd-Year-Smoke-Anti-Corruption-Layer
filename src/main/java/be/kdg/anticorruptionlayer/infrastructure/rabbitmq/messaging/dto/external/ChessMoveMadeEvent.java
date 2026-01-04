@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external;
 
 import java.util.UUID;
 
@@ -10,8 +10,10 @@ public record ChessMoveMadeEvent(
         String fenAfterMove,
         String player,
         Integer moveNumber,
-        String whitePlayer,
-        String blackPlayer,
+        String whitePlayerId,
+        String whitePlayerName,
+        String blackPlayerId,
+        String blackPlayerName,
         String moveTime,
         String messageType,
         String timestamp
