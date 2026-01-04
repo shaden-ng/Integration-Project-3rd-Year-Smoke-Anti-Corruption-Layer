@@ -33,7 +33,6 @@ public class GameTranslationService {
 
         LocalDateTime timestamp = parseChessTimestamp(chessEvent.timestamp());
 
-
         return new GameRegisteredEvent(
                 UUID.randomUUID(),
                 timestamp,
@@ -86,7 +85,6 @@ public class GameTranslationService {
         );
     }
 
-    //TODO I still need to see how they safe your user info when playing chess; Like this?: "uuid:playerName" (e.g., "1a756c7e-a404-4b59-a07b-c291d9c58c3f:Admin")
     private List<UUID> extractPlayerIds(String whitePlayer, String blackPlayer) {
         List<UUID> playerIds = new ArrayList<>();
 
@@ -141,7 +139,7 @@ public class GameTranslationService {
             case "DRAW" -> "DRAW";
             default -> {
                 logger.warn("Unknown game result: {}, defaulting to CANCELLED", winner);
-                yield "CANCELLED"; // fyi is the same as default -> "CANCELLED" but with logging
+                yield "CANCELLED";
             }
         };
     }
@@ -158,20 +156,29 @@ public class GameTranslationService {
 
         LocalDateTime timestamp = parseChessTimestamp(chess.timestamp());
 
+        String moveData = String.format(
+                "{\"from\":\"%s\",\"to\":\"%s\",\"san\":\"%s\",\"player\":\"%s\",\"moveTime\":\"%s\"}",
+                chess.fromSquare(),
+                chess.toSquare(),
+                chess.sanNotation(),
+                chess.player(),
+                chess.moveTime()
+        );
+
+        String gameState = chess.fenAfterMove();
+
         return new MoveMadeEvent(
                 UUID.randomUUID(),
                 timestamp,
                 chessCatalogGameId,
                 chess.gameId(),
                 playerId,
-                chess.fromSquare(),
-                chess.toSquare(),
-                chess.sanNotation(),
-                chess.moveNumber()
+                chess.moveNumber(),
+                moveData,
+                gameState
         );
     }
 
-    //TODO need to see output chess
     private LocalDateTime parseChessTimestamp(Object timestamp) {
         try {
             if (timestamp instanceof LocalDateTime) {
@@ -188,13 +195,6 @@ public class GameTranslationService {
         }
     }
 
-  /*  public PlatformAchievementDto translateAchievementAcquiredEvent() {
-
-        return new PlatformAchievementDto(
-        )
-        return null;
-    }*/
-
     public PlatformAchievementRegistrationEvent translateAchievementRegistrationEvent(ChessGameRegisteredEvent registerEvent) {
         logger.info("Translating chess game achievements registration: {}", registerEvent.registrationId());
         LocalDateTime timestamp = parseChessTimestamp(registerEvent.timestamp());
@@ -204,10 +204,12 @@ public class GameTranslationService {
                         dto.code(),
                         dto.description(),
                         "",
-                        30
+                        30,
+                        "CUSTOM_PATTERN",
+                        null,
+                        false
                 ))
                 .toList();
-
 
         return new PlatformAchievementRegistrationEvent(
                 UUID.randomUUID(),

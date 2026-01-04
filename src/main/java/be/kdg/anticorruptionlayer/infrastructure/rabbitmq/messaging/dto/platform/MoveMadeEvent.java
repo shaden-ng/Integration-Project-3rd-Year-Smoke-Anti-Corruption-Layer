@@ -7,11 +7,10 @@ public record MoveMadeEvent(
         UUID eventId,
         LocalDateTime timestamp,
         UUID catalogGameId,
-        UUID gameSessionId,
+        UUID gameInstanceId,
         UUID playerId,
-        String fromSquare,
-        String toSquare,
-        String sanNotation,
-        Integer moveNumber
+        int moveNumber,
+        String moveData,
+        String gameState
 ) {
 }
