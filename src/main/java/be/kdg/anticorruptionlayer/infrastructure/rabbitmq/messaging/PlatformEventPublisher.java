@@ -1,10 +1,12 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging;
 
-import be.kdg.anticorruptionlayer.infrastructure.config.RabbitMQTopology;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameFinishedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameStartedEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.MoveMadeEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config.RabbitMQTopology;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.AchievementAcquiredMessage;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.PlatformAchievementRegistrationEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameFinishedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameStartedEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.MoveMadeEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -56,5 +58,19 @@ public class PlatformEventPublisher {
                 "move.made",
                 event
         );
+    }
+
+    public void publishAchievementRegistration(PlatformAchievementRegistrationEvent event) {
+        logger.debug("Publishing register achievement event: {}", event);
+        platformRabbitTemplate.convertAndSend(RabbitMQTopology.PLATFORM_EXCHANGE,
+                "achievement.registration",
+                event);
+    }
+
+    public void publishAchievementAcquired(AchievementAcquiredMessage event) {
+        logger.debug("Publishing acquired achievement event: {}", event);
+        platformRabbitTemplate.convertAndSend(RabbitMQTopology.PLATFORM_EXCHANGE,
+                "achievement.acquired",
+                event);
     }
 }

@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.config;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config;
 
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;

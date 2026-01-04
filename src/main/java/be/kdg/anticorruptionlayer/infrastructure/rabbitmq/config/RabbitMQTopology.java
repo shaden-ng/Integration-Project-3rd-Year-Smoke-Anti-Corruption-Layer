@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.config;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.config;
 
 import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
@@ -17,6 +17,7 @@ public class RabbitMQTopology {
     public static final String CHESS_GAME_CREATED_QUEUE = "acl-chess-game-created-queue";
     public static final String CHESS_GAME_ENDED_QUEUE = "acl-chess-game-ended-queue";
     public static final String CHESS_MOVE_MADE_QUEUE = "acl-chess-move-made-queue";
+    public static final String CHESS_ACHIEVEMENT_ACQUIRED_QUEUE = "acl-achievement-acquired-queue";
 
     // RabbitAdmin for declaring queues on Chess RabbitMQ
     @Bean
@@ -86,5 +87,19 @@ public class RabbitMQTopology {
                 .to(chessExchange)
                 .with("move.made");
     }
+
+    //Achievements
+    @Bean
+    Queue achievementAcquiredQueue(){
+        return QueueBuilder.durable(CHESS_ACHIEVEMENT_ACQUIRED_QUEUE).build();
+    }
+
+    @Bean
+    Binding achievementAcquiredBinding(Queue achievementAcquiredQueue, TopicExchange chessExchange) {
+        return BindingBuilder.bind(achievementAcquiredQueue)
+                .to(chessExchange)
+                .with("achievement.acquired");
+    }
+
 
 }

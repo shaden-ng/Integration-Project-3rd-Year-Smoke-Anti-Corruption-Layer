@@ -1,4 +1,4 @@
-package be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external;
+package be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external;
 
 import java.util.List;
 import java.util.UUID;
@@ -11,9 +11,5 @@ public record ChessGameRegisteredEvent(
         String messageType,
         String timestamp
 ) {
-    public record ChessAchievementDefinition(
-            String code,
-            String name,
-            String description
-    ) {}
+
 }

@@ -1,9 +1,10 @@
 package be.kdg.anticorruptionlayer;
 
-import be.kdg.anticorruptionlayer.infrastructure.messaging.GameEventListener;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.PlatformEventPublisher;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.external.ChessGameRegisteredEvent;
-import be.kdg.anticorruptionlayer.infrastructure.messaging.dto.platform.GameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.GameEventListener;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.PlatformEventPublisher;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessAchievementDefinition;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.external.ChessGameRegisteredEvent;
+import be.kdg.anticorruptionlayer.infrastructure.rabbitmq.messaging.dto.platform.game.GameRegisteredEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,14 +47,12 @@ class GameRegistrationIntegrationTest {
                 "http://localhost:3333/game/" + gameId,
                 "https://example.com/chess.png",
                 List.of(
-                        new ChessGameRegisteredEvent.ChessAchievementDefinition(
+                        new ChessAchievementDefinition(
                                 "FIRST_BLOOD",
-                                "First Blood",
                                 "Capture your opponent's first piece"
                         ),
-                        new ChessGameRegisteredEvent.ChessAchievementDefinition(
+                        new ChessAchievementDefinition(
                                 "PAWN_POWER",
-                                "Pawn Power",
                                 "Promoted a pawn"
                         )
                 ),
