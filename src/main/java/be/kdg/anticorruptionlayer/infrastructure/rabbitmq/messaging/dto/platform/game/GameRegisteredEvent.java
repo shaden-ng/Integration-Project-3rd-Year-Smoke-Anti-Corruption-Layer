@@ -20,6 +20,7 @@ public record GameRegisteredEvent(
     String[] requirements,
     String[] features,
     String developer,
-    LocalDateTime releaseDate
+    LocalDateTime releaseDate,
+    boolean isDirectUrl
 ) {
 }

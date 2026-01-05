@@ -48,7 +48,8 @@ public class GameTranslationService {
                 new String[]{"Browser", "Internet Connection"},
                 new String[]{"Turn-based", "Strategy", "Board Game"},
                 "External Chess Game",
-                timestamp
+                timestamp,
+                true
         );
     }
 
