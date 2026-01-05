@@ -5,7 +5,9 @@ import java.util.UUID;
 public record ChessGameCreatedEvent(
         UUID gameId,
         String whitePlayer,
+        UUID whitePlayerId,
         String blackPlayer,
+        UUID blackPlayerId,
         String currentFen,
         String status,
         String messageType,

@@ -4,6 +4,9 @@ public record AchievementDto(
         String name,
         String description,
         String iconUrl,
-        int pointsReward
+        int pointsReward,
+        String criteriaType,
+        String criteriaConfig,
+        boolean requiresProgress
 ){
 }
