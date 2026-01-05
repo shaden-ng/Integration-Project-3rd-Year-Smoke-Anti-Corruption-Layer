@@ -55,7 +55,7 @@ public class PlatformEventPublisher {
         logger.debug("Publishing move made event: game {}, move {}", event.gameInstanceId(), event.moveNumber());
         platformRabbitTemplate.convertAndSend(
                 RabbitMQTopology.PLATFORM_EXCHANGE,
-                "platform.game.move.made",
+                "game.move.made",
                 event
         );
     }

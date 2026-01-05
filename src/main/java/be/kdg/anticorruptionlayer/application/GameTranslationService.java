@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -56,7 +55,6 @@ public class GameTranslationService {
     public GameStartedEvent translateChessGameCreated(ChessGameCreatedEvent chess) {
         logger.info("Translating Chess game created: {}", chess.gameId());
 
-        List<UUID> playerIds = extractPlayerIds(chess.whitePlayer(), chess.blackPlayer());
         LocalDateTime timestamp = parseChessTimestamp(chess.timestamp());
 
         return new GameStartedEvent(
@@ -64,7 +62,7 @@ public class GameTranslationService {
                 timestamp,
                 chessCatalogGameId,
                 chess.gameId(),
-                playerIds
+                null
         );
     }
 
@@ -83,27 +81,6 @@ public class GameTranslationService {
                 winnerId,
                 gameEndResult
         );
-    }
-
-    private List<UUID> extractPlayerIds(String whitePlayer, String blackPlayer) {
-        List<UUID> playerIds = new ArrayList<>();
-
-        if (whitePlayer != null) {
-            UUID whiteId = extractPlayerId(whitePlayer);
-            if (whiteId != null) {
-                playerIds.add(whiteId);
-            }
-        }
-
-        if (blackPlayer != null) {
-            UUID blackId = extractPlayerId(blackPlayer);
-            if (blackId != null) {
-                playerIds.add(blackId);
-            }
-        }
-
-        logger.debug("Extracted player IDs: {}", playerIds);
-        return playerIds;
     }
 
     private UUID extractPlayerId(String player) {
