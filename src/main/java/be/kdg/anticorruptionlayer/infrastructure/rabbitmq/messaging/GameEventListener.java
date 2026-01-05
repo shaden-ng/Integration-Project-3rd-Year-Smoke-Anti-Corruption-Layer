@@ -78,7 +78,6 @@ public class GameEventListener {
     public void handleChessMoveMade(AchievementAcquiredEvent achievementEvent) {
         logger.info("Received chess achievement! game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
 
-        //todo acquire achievement translation & send to platform
         AchievementAcquiredMessage platformEvent = translationService.translateAchievementAcquiredEvent(achievementEvent);
         platformPublisher.publishAchievementAcquired(platformEvent);
         logger.debug("Published achievement event to platform: game {}, achievement {}", achievementEvent.gameId(), achievementEvent.achievementDescription());
