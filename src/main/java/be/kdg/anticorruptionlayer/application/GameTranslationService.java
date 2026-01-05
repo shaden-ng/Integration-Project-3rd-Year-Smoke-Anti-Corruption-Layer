@@ -57,13 +57,14 @@ public class GameTranslationService {
         logger.info("Translating Chess game created: {}", chess.gameId());
 
         LocalDateTime timestamp = parseChessTimestamp(chess.timestamp());
+        List<UUID> playerIds = List.of(chess.whitePlayerId(), chess.blackPlayerId());
 
         return new GameStartedEvent(
                 UUID.randomUUID(),
                 timestamp,
                 chessCatalogGameId,
                 chess.gameId(),
-                null
+                playerIds
         );
     }
 
